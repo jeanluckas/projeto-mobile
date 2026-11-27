@@ -1,20 +1,73 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Link, Stack } from "expo-router";
+import { StyleSheet, Text, View, ScrollView } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaView style={styles.tela} edges={["bottom"]}>
+      <Stack.Screen options={{ title: "Painel" }} />
+
+      <View style={styles.cartao}>
+        <Text style={styles.cartaoTitulo}>App Bestiário</Text>
+        <Link href="/bestiario" style={styles.link}>
+          Abrir →
+        </Link>
+      </View>
+
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  tela: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#2c2f35",
+    paddingHorizontal: 16,
+    paddingTop: 16,
+  },
+
+  avatar: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: "#D9DDE3",
+  },
+
+  saudacao: {
+    fontSize: 22,
+    fontWeight: "bold",
+    color: "#FFFFFF",
+  },
+
+  subtitulo: {
+    fontSize: 14,
+    color: "#FFFFFF",
+    marginTop: 2,
+  },
+
+  cartao: {
+    backgroundColor: "white",
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 12,
+    gap: 6,
+  },
+
+  cartaoTitulo: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#111827",
+  },
+
+  detalhe: {
+    fontSize: 14,
+    color: "#374151",
+  },
+
+  link: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#2354D6",
+    marginTop: 4,
   },
 });
