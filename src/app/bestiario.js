@@ -25,10 +25,16 @@ export default function CriaturasApi() {
     // POST: cadastra uma criatura na API.
     async function salvar() {
         //If para ver se tem campo vazio
-        if (!nome.trim() || !habitat.trim() || !perigo.trim() || !poder.trim()) {
+        if (!nome.trim() || !habitat.trim() || !perigo.trim()) {
             Alert.alert("Atenção", "Preencha todos os campos!");
             return;
         }
+        //If para ver se o poder ta entre 1 e 5
+        if (Number(poder) < 1 || Number(poder) > 5) {
+            Alert.alert("Atenção", "O poder deve ser um número inteiro entre 1 e 5!");
+            return;
+        }
+        
         if (idEditando === 0) {
             await fetch(API, {
                 method: "POST",
@@ -100,14 +106,16 @@ export default function CriaturasApi() {
                 onChangeText={setHabitat}
             />
 
-            <Text style={styles.tituloCampos}>Perigo</Text>
+            <Text style={styles.tituloCampos}>Perigo (1 - 5)</Text>
             <TextInput
                 style={styles.campo}
                 value={perigo}
                 onChangeText={setPerigo}
+                keyboardType="numeric"
+
             />
 
-            <Text style={styles.tituloCampos}>Poder</Text>
+            <Text style={styles.tituloCampos}>Poder (opcional)</Text>
             <TextInput
                 style={styles.campo}
                 value={poder}
