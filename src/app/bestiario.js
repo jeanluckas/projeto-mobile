@@ -34,7 +34,7 @@ export default function CriaturasApi() {
             Alert.alert("Atenção", "O poder deve ser um número inteiro entre 1 e 5!");
             return;
         }
-        
+
         if (idEditando === 0) {
             await fetch(API, {
                 method: "POST",
@@ -152,34 +152,37 @@ export default function CriaturasApi() {
 const styles = StyleSheet.create({
     tela: {
         flex: 1,
-        backgroundColor: "#FFFFFF",
-        paddingHorizontal: 16,
-        paddingTop: 16,
+        backgroundColor: "#101827",
+        paddingHorizontal: 18,
+        paddingTop: 20,
     },
 
     campo: {
         borderWidth: 1,
-        borderColor: "#D9DDE3",
+        borderColor: "#475569",
         borderRadius: 12,
-        padding: 12,
+        padding: 13,
         fontSize: 16,
-        color: "#111827",
-        marginBottom: 12,
+        color: "#F8FAFC",
+        marginBottom: 16,
+        backgroundColor: "#1E293B",
     },
 
     lista: {
         flex: 1,
-        marginTop: 16,
+        marginTop: 20,
     },
 
     listinha: {
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
-        marginBottom: 12,
-        backgroundColor: "#F1F3F6",
-        padding: 10,
-        borderRadius: 12,
+        marginBottom: 14,
+        backgroundColor: "#1E293B",
+        padding: 15,
+        borderRadius: 14,
+        borderWidth: 1,
+        borderColor: "#B38B45",
     },
 
     infoItens: {
@@ -189,8 +192,8 @@ const styles = StyleSheet.create({
 
     item: {
         fontSize: 15,
-        color: "#111827",
-        marginBottom: 6,
+        color: "#E2E8F0",
+        marginBottom: 8,
     },
 
     botoes: {
@@ -200,6 +203,9 @@ const styles = StyleSheet.create({
     },
 
     tituloCampos: {
-        fontSize: 18,
+        fontSize: 16,
+        fontWeight: "bold",
+        color: "#D6B56D",
+        marginBottom: 7,
     }
 });
